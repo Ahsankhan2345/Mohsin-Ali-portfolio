@@ -7,11 +7,10 @@ const ACCENT_CYAN = "text-cyan-400";
 const BG_FOOTER = "bg-gray-900"; 
 const TEXT_MUTED = "text-gray-400";
 
-// Details extracted from Alina Khan's resume and previous components
-const CONTACT_EMAIL = "alinalohd786@gmail.com";
-// NOTE: Using placeholders for social links based on the previous component's structure.
-const LINKEDIN_URL = "https://www.linkedin.com/in/alina-khan-profile-placeholder"; 
-const GITHUB_URL = "https://github.com/alina-khan-placeholder"; 
+// Details UPDATED for Mohsin Ali (AI, Python, Data/Automation)
+const CONTACT_EMAIL = "mohsin.ali.tech@gmail.com"; // Placeholder based on ContactSection
+const LINKEDIN_URL = "https://www.linkedin.com/in/mohsin-ali-3637b3290?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"; // Provided LinkedIn URL
+const GITHUB_URL = "https://github.com/mohsin-ali-placeholder"; // Placeholder based on ContactSection
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -23,7 +22,7 @@ export default function Footer() {
     const navLinks = [
         { name: "Home", href: "#home" },
         { name: "About", href: "#about" },
-        { name: "Services", href: "#services" }, // Updated from Projects to Services/Portfolio Focus
+        { name: "Services", href: "#services" }, 
         { name: "Contact", href: "#contact" },
     ];
 
@@ -37,12 +36,12 @@ export default function Footer() {
         >
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
 
-                {/* --- Section 1: Logo/Name & Primary Contact (UPDATED) --- */}
+                {/* --- Section 1: Logo/Name & Primary Contact (UPDATED for Mohsin Ali) --- */}
                 <div className="flex flex-col items-center md:items-start space-y-4 text-center md:text-left">
                     <h4 className="text-2xl font-extrabold text-white">
-                        Alina <span className={ACCENT_CYAN}>Khan</span>
+                        Mohsin <span className={ACCENT_CYAN}>Ali</span>
                     </h4>
-                    <p className={TEXT_MUTED}>Software Professional | SQA, Design & Dev</p>
+                    <p className={TEXT_MUTED}>AI/Python Engineer | Automation & Data</p>
 
                     <div className="flex items-center space-x-2 mt-2">
                         <Mail className={`w-5 h-5 ${ACCENT_CYAN}`} />
@@ -66,7 +65,7 @@ export default function Footer() {
                     </ul>
                 </div>
 
-                {/* --- Section 3: Social Media / Professional Links (UPDATED) --- */}
+                {/* --- Section 3: Social Media / Professional Links (UPDATED URLs) --- */}
                 <div className="text-center md:text-left">
                     <h5 className="text-lg font-semibold text-white mb-4">Connect</h5>
                     <div className="flex space-x-6 justify-center md:justify-start">
@@ -78,9 +77,9 @@ export default function Footer() {
                         </a>
                     </div>
                     
-                    {/* Optional CTA/Motto (UPDATED) */}
+                    {/* Optional CTA/Motto (UPDATED for Mohsin Ali) */}
                     <p className={`text-sm mt-4 max-w-xs ${TEXT_MUTED}`}>
-                        Dedicated to delivering high-quality, functional, and aesthetically pleasing digital solutions.
+                        Dedicated to building intelligent, efficient, and data-driven systems using Python and advanced AI techniques.
                     </p>
                 </div>
 
@@ -88,7 +87,7 @@ export default function Footer() {
 
             {/* --- Bottom Bar (Copyright) (UPDATED) --- */}
             <div className={`mt-10 pt-6 border-t border-gray-800/50 text-center text-sm ${TEXT_MUTED}`}>
-                &copy; {currentYear} Alina Khan. All rights reserved.
+                &copy; {currentYear} Mohsin Ali. All rights reserved.
                 <p className="mt-1 text-xs text-gray-600">
                     Designed and Developed for Professional Portfolio.
                 </p>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, MessageSquare, Code, LayoutDashboard } from 'lucide-react';
+// Changed 'LayoutDashboard' to 'Zap' for Mohsin Ali's AI/Automation focus
+import { Menu, X, Download, MessageSquare, Code, Zap } from 'lucide-react';
 import { motion } from "framer-motion";
 
 // === Theme Constants ===
@@ -7,12 +8,22 @@ const ACCENT_CYAN = "text-cyan-400";
 const BG_NAVBAR = "bg-gray-900/90 backdrop-blur-sm"; // Dark background with subtle blur
 const BG_DARKER = "bg-gray-900";
 
-// === Navbar Configuration ===
+// === Mohsin Ali Configuration ===
+const PROFILE_IMAGE_URL = "/Mohsin.png"; // Placeholder for Mohsin's profile image
+const PROFILE_NAME = "Mohsin Ali";
+const TYPING_HEADLINES = [
+    "Agentic AI Solutions",
+    "Advanced Python Development",
+    "Smart Automated Systems"
+];
+const STATIC_TEXT = "Building"; // Action verb for his focus
+
+// === Navbar Configuration (Updated for Mohsin Ali) ===
 const navLinks = [
     { name: "Home", href: "#home", isLink: false },
     { name: "About", href: "#about", isLink: false },
-    { name: "Services", href: "#services", isLink: false }, 
-    { name: "Testimonials", href: "#testimonials", isLink: false },
+    { name: "Skills", href: "#skills", isLink: false }, // Changed from Services
+    { name: "Projects", href: "#projects", isLink: false }, // Changed from Testimonials
     { name: "Contact", href: "#contact", isLink: false },
 ];
 
@@ -105,10 +116,10 @@ function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     
-                    {/* Logo / Brand Name - Updated with Alina's Name */}
+                    {/* Logo / Brand Name - Updated with Mohsin Ali's Name */}
                     <div className="flex-shrink-0">
                         <a href="#home" className="text-3xl font-extrabold tracking-tight">
-                            Alina <span className={ACCENT_CYAN.replace('text-', 'text-')}>Khan</span>
+                            Mohsin <span className={ACCENT_CYAN.replace('text-', 'text-')}>Ali</span>
                         </a>
                     </div>
 
@@ -119,16 +130,16 @@ function Navbar() {
                         ))}
                     </div>
 
-                    {/* CTA Button (Resume Download/Contact) - Updated to a generic 'Download Resume' */}
+                    {/* CTA Button (Resume Download/Contact) - Updated for Mohsin Ali */}
                     <div className="hidden lg:block">
                         <motion.a
-                            href="alina_khan_resume.pdf" // Placeholder for Alina's resume file name
+                            href="mohsin_ali_resume.pdf" // Placeholder for Mohsin's resume file name
                             target="_blank"
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`flex items-center space-x-2 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                             bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
+                                            bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
                         >
                             <Download className="w-5 h-5" />
                             <span>Download Resume</span>
@@ -166,12 +177,12 @@ function Navbar() {
                     ))}
                     {/* Mobile CTA */}
                     <a
-                        href="alina_khan_resume.pdf" // Placeholder for Alina's resume file name
+                        href="mohsin_ali_resume.pdf" // Placeholder for Mohsin's resume file name
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsMenuOpen(false)}
                         className={`block text-center mt-4 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                    bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
+                                     bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
                     >
                         Download Resume
                     </a>
@@ -182,17 +193,7 @@ function Navbar() {
 }
 
 
-// === Hero Section Configuration - UPDATED with Alina Khan's info ===
-const PROFILE_IMAGE_URL = "/Alina.png"; // Placeholder for Alina's profile image
-const PROFILE_NAME = "Alina Khan";
-const TYPING_HEADLINES = [
-    "Quality Assurance",
-    "Front-End Development",
-    "Functional Digital Solutions"
-];
-const STATIC_TEXT = "Delivering";
-
-// Hero Section Component
+// Hero Section Component (Updated for Mohsin Ali)
 const HeroSection = () => {
     // === Typing Effect Logic ===
     const [typedText, setTypedText] = useState("");
@@ -252,13 +253,13 @@ const HeroSection = () => {
                 onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x400/4B5563/F3F4F6?text=Profile+Image"; }}
             />
             
-            {/* Small floating tech badge (with enhanced hover transition and glow) */}
+            {/* Small floating tech badge (Using Zap for AI/Automation focus) */}
             <div className={`
                 absolute bottom-0 right-0 p-2 rounded-full bg-teal-500 shadow-xl
                 transition duration-500 ease-in-out
                 ${isHovered ? 'scale-125 -translate-y-4 translate-x-4 shadow-teal-500/80' : 'scale-100'}
             `}>
-                <Code className="w-6 h-6 text-gray-900" />
+                <Zap className="w-6 h-6 text-gray-900" /> {/* Changed from Code to Zap */}
             </div>
         </div>
     );
@@ -266,7 +267,6 @@ const HeroSection = () => {
     return (
         <section 
             id="home" // Ensure the Hero section has ID 'home' for Navbar highlighting
-            // UPDATED: Reduced the top padding (pt-32, etc.) to bring the content slightly higher, closer to the navbar.
             className="relative max-w-7xl mx-auto text-center lg:text-left py-12 px-4 pt-32 sm:pt-36 lg:pt-40" 
         >
             {/* Dynamic Background Gradient Blob - Now using animate-float for continuous movement */}
@@ -301,12 +301,12 @@ const HeroSection = () => {
                         Hi, I’m <span className="text-cyan-400">{PROFILE_NAME}</span>
                     </h1>
 
-                    {/* User's Detailed Subheading - UPDATED with Objective from Resume */}
+                    {/* User's Detailed Subheading - UPDATED with Mohsin Ali's Objective */}
                     <p 
                         className="text-xl text-gray-400 max-w-3xl mx-auto lg:mx-0"
                         style={{ animation: 'staggerFadeIn 1s ease-out 0.4s forwards', opacity: 0 }} // Staggered animation
                     >
-                        Future-focused software professional with expertise in development, testing, and design. Skilled at delivering functional and visually engaging digital solutions.
+                        BSCS student focusing on Advanced Python, Databases, and Agentic AI (HNTKI). My goal is to become an AI-ready professional who builds scalable full-stack solutions for real-world business problems.
                     </p>
                     
                     {/* Value Proposition (Animated) - Using new TYPING_HEADLINES */}
@@ -316,26 +316,26 @@ const HeroSection = () => {
                         <span className={`inline-block w-1 h-8 sm:h-10 bg-teal-400 ml-1 align-bottom ${isDeleting ? 'opacity-50' : 'animate-blink'}`}></span>
                     </h2>
 
-                    {/* CTA Buttons - Using default CTA, but updated secondary text */}
+                    {/* CTA Buttons - Updated text and links for Mohsin's focus */}
                     <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 pt-8 justify-center lg:justify-start">
-                        {/* Primary CTA: Hire Me (Contact) */}
+                        {/* Primary CTA: Discuss a Project (Contact) */}
                         <a
                             href="#contact"
                             className="group flex items-center justify-center space-x-2 px-8 py-4 border-2 border-transparent text-lg font-bold rounded-lg text-white bg-teal-600 hover:bg-teal-700 shadow-xl hover:shadow-2xl hover:shadow-teal-500/50 transition duration-300 ease-in-out transform hover:scale-105"
                             style={{ animation: 'staggerFadeIn 1s ease-out 0.6s forwards', opacity: 0 }} // Staggered animation
                         >
                             <MessageSquare className="w-5 h-5 transition-transform group-hover:animate-wiggle" />
-                            <span>Contact Me</span>
+                            <span>Discuss a Project</span> {/* Changed from Contact Me */}
                         </a>
 
-                        {/* Secondary CTA: View Skills */}
+                        {/* Secondary CTA: View Projects */}
                         <a
-                            href="#skills" // Assuming there will be a #skills section
+                            href="#projects" // Changed from #skills
                             className="group flex items-center justify-center space-x-2 px-8 py-4 border-2 border-cyan-600 text-lg font-bold rounded-lg text-cyan-400 hover:text-white hover:bg-cyan-600 transition duration-300 ease-in-out transform hover:scale-105"
                             style={{ animation: 'staggerFadeIn 1s ease-out 0.7s forwards', opacity: 0 }} // Staggered animation
                         >
-                            <LayoutDashboard className="w-5 h-5 transition-transform group-hover:rotate-6" />
-                            <span>View Skills</span>
+                            <Code className="w-5 h-5 transition-transform group-hover:rotate-6" /> {/* Changed from LayoutDashboard to Code */}
+                            <span>View Projects</span> {/* Changed from View Skills */}
                         </a>
                     </div>
                 </div>
@@ -431,7 +431,7 @@ const HeroSection = () => {
 export default function App() {
     return (
         <div className="min-h-screen bg-gray-900 text-gray-100 font-inter">
-             {/* Using Inter font, although it's usually globally set in Tailwind setup, applying here for safety */}
+            {/* Using Inter font, although it's usually globally set in Tailwind setup, applying here for safety */}
             <Navbar />
             <HeroSection />
             {/* You can add other sections like <AboutSection /> here */}

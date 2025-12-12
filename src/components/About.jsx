@@ -1,6 +1,7 @@
 import React from 'react';
-import { Zap, Brain, Terminal, BarChart2, TrendingUp, Code } from 'lucide-react';
-import { motion } from "framer-motion"; // Framer Motion imported
+// Updated icon imports to be consistent with Mohsin Ali's focus (AI, Python, Data)
+import { Zap, Brain, Terminal, BarChart2, TrendingUp, Code, Database } from 'lucide-react'; 
+import { motion } from "framer-motion";
 
 // Theme Colors (Cyan/Teal from previous conversation)
 const ACCENT_CYAN = "text-cyan-400";
@@ -8,17 +9,17 @@ const BADGE_BG_TEAL = "bg-teal-600";
 const BG_SECONDARY = "bg-gray-800"; // Used for cards/experience boxes
 const TEXT_MUTED = "text-gray-400";
 
-// Image URL
-const LARGE_VISUAL_IMAGE_URL = "https://images.unsplash.com/photo-1763568258535-fa1066506571?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"; // Large futuristic visual used for the top spot
+// Image URL (Updated for an AI/Code/Data visual)
+const LARGE_VISUAL_IMAGE_URL = "\about.avif"; // Code/Data/Tech visual
 
-// Data Structure for Core Skills (UPDATED for Alina Khan)
+// Data Structure for Core Skills (UPDATED for Mohsin Ali - AI, Python, Automation)
 const coreSkills = [
-    { icon: <Zap className="w-6 h-6" />, name: "Software Quality Assurance (SQA)", level: "Proficient" },
-    { icon: <Code className="w-6 h-6" />, name: "Front-End Dev (HTML, CSS, JS, Bootstrap)", level: "Skilled" },
-    { icon: <Terminal className="w-6 h-6" />, name: "Testing Tools (Selenium, JIRA, Postman)", level: "Expert" },
-    { icon: <BarChart2 className="w-6 h-6" />, name: "Graphic Design (Figma, Adobe Suite)", level: "Advanced" },
-    { icon: <TrendingUp className="w-6 h-6" />, name: "Agile & Version Control (Git/GitHub)", level: "Advanced" },
-    { icon: <Brain className="w-6 h-6" />, name: "Basic Backend (SQL, Python)", level: "Intermediate" },
+    { icon: <Brain className="w-6 h-6" />, name: "Agentic AI & LLMs (HNTKI)", level: "Advanced" },
+    { icon: <Code className="w-6 h-6" />, name: "Advanced Python & OOP", level: "Expert" },
+    { icon: <Zap className="w-6 h-6" />, name: "Automation & Scripting", level: "Proficient" },
+    { icon: <Database className="w-6 h-6" />, name: "SQL & Relational Databases", level: "Skilled" }, // Changed icon and focus
+    { icon: <BarChart2 className="w-6 h-6" />, name: "Data Analysis & Visualization", level: "Advanced" },
+    { icon: <TrendingUp className="w-6 h-6" />, name: "Full-Stack Concepts (APIs, DevOps)", level: "Intermediate" },
 ];
 
 export default function AboutSection() {
@@ -50,13 +51,13 @@ export default function AboutSection() {
                 className={`text-5xl font-extrabold mb-12 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                About Me
+                About Mohsin Ali
             </motion.h2>
 
             {/* Content Grid: Summary (Left) and Skills (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
                 
-                {/* === Professional Summary & Approach (Left 2/3) - UPDATED TEXT === */}
+                {/* === Professional Summary & Approach (Left 2/3) - UPDATED TEXT for Mohsin Ali === */}
                 <motion.div 
                     className="lg:col-span-2 space-y-6"
                     initial="hidden"
@@ -68,22 +69,22 @@ export default function AboutSection() {
                         className="text-3xl font-bold text-gray-200"
                         variants={itemVariants}
                     >
-                        Merging <span className={ACCENT_CYAN}>Quality</span> with <span className="text-teal-400">Execution</span>
+                        Pioneering <span className={ACCENT_CYAN}>Automation</span> with <span className="text-teal-400">Intelligent Systems</span>
                     </motion.h3>
 
                     {/* Professional Summary (Detailed Content) */}
                     <motion.p className={`text-lg ${TEXT_MUTED} leading-relaxed`} variants={itemVariants}>
-                        I am Alina Khan, a future-focused Software Engineer specializing in Quality Assurance, Frontend Development, and intuitive design. My expertise lies in delivering functional, highly tested, and visually engaging digital solutions with precision and adaptability.
+                        I am Mohsin Ali, a future-focused BSCS student specializing in Advanced Python, Databases, and Agentic AI (HNTKI)**. My mission is to bridge technical depth with practical implementation, creating scalable and intelligent software solutions that solve real-world business problems.
                     </motion.p>
 
                     {/* Journey and Approach (Detailed Content) */}
                     <motion.p className={`text-lg ${TEXT_MUTED} leading-relaxed`} variants={itemVariants}>
-                        I am proficient in modern SQA practices, including manual and automated testing (Selenium, JIRA, Postman), while also possessing the creative skills to build high-quality user interfaces using HTML, CSS, JavaScript, and Figma. My commitment to detail and robust testing ensures maintainability and reliability across the software lifecycle.
+                        My core expertise lies in developing robust, automated systems using Python. I am proficient in object-oriented programming, data handling (SQL/NoSQL), and leveraging AI/ML concepts to build self-correcting, agent-based architectures. I thrive on challenging projects that demand clean code and efficient performance across the full stack.
                     </motion.p>
                     
                     {/* Call to Action */}
                     <motion.p className="text-xl font-semibold pt-4 text-white" variants={itemVariants}>
-                        Let's build a flawless digital experience, one tested release at a time.
+                        Let's build the next generation of smart, automated digital infrastructure.
                     </motion.p>
                     
                     {/* --- LARGE VISUAL ELEMENT --- */}
@@ -96,9 +97,9 @@ export default function AboutSection() {
                     >
                         <img 
                             src={LARGE_VISUAL_IMAGE_URL} 
-                            alt="Software Development and Quality Assurance Visual" 
+                            alt="AI, Python, and Data Automation Visual" 
                             className="w-full h-auto object-cover max-h-96" 
-                            onError={(e) => { e.target.onerror = null; e.target.src = "https://images.unsplash.com/photo-1763568258535-fa1066506571?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3DD"; }}
+                            onError={(e) => { e.target.onerror = null; e.target.src = "https://images.unsplash.com/photo-1550098939-f9c3f0b2f15d?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"; }}
                         />
                     </motion.div>
 
@@ -142,7 +143,7 @@ export default function AboutSection() {
                 </div>
             </div>
             
-            {/* === Professional Experience Section (Bottom) - UPDATED ROLES === */}
+            {/* === Professional Experience Section (Bottom) - UPDATED ROLES for Mohsin Ali === */}
             <motion.h3 
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -150,7 +151,7 @@ export default function AboutSection() {
                 className={`text-3xl font-bold mb-6 ${ACCENT_CYAN} mt-16`} 
                 viewport={{ once: true }}
             >
-                Professional Experience
+                Academic & Project Experience
             </motion.h3>
             
             <motion.div 
@@ -160,26 +161,26 @@ export default function AboutSection() {
                 variants={containerVariants}
                 viewport={{ once: true, amount: 0.5 }}
             >
-                {/* Experience 1: SQA Internship */}
+                {/* Experience 1: AI/Automation/Python Focus */}
                 <motion.div 
                     className={`p-6 rounded-xl shadow-2xl ${BG_SECONDARY} border border-gray-700 hover:border-cyan-600 transition duration-300`}
                     variants={itemVariants}
                 >
-                    <h4 className="text-xl font-semibold text-white">SQA - Internship</h4>
-                    <p className={`text-lg ${ACCENT_CYAN}`}>Brown Tech Int</p>
-                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Feb 2025 - Current</p>
-                    <p className={TEXT_MUTED}>Performed manual and automated testing using tools such as Selenium and JIRA to identify, track, and report software defects. Collaborated with the development team to validate fixes and enhance test coverage, ensuring software met high quality standards.</p>
+                    <h4 className="text-xl font-semibold text-white">Python Automation & AI Research</h4>
+                    <p className={`text-lg ${ACCENT_CYAN}`}>University Research Project (BSCS)</p>
+                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Ongoing - 2025</p>
+                    <p className={TEXT_MUTED}>Developing an agentic system using advanced Python libraries (LangChain, OpenAI API) to automate complex data extraction and analytical tasks. Focused on implementing HNTKI principles for scalable, self-managing workflows.</p>
                 </motion.div>
 
-                {/* Experience 2: Combined QA and Frontend Internship */}
+                {/* Experience 2: Data/Full-Stack Focus */}
                 <motion.div 
                     className={`p-6 rounded-xl shadow-2xl ${BG_SECONDARY} border border-gray-700 hover:border-teal-600 transition duration-300`}
                     variants={itemVariants}
                 >
-                    <h4 className="text-xl font-semibold text-white">Front End Developer & QA Intern</h4>
-                    <p className={`text-lg text-teal-400`}>Transcure</p>
-                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Feb 2024 - Jan 2025</p>
-                    <p className={TEXT_MUTED}>Assisted in developing and maintaining responsive websites using HTML, CSS, and JavaScript, while also conducting extensive manual testing of digital content. Applied QA best practices and collaborated closely with designers and developers.</p>
+                    <h4 className="text-xl font-semibold text-white">Full-Stack Data Visualization Project</h4>
+                    <p className={`text-lg text-teal-400`}>Independent Development</p>
+                    <p className={`text-sm ${TEXT_MUTED} mb-3`}>Q3 2024</p>
+                    <p className={TEXT_MUTED}>Designed and built a full-stack application using Flask (Python) and PostgreSQL to process raw data and visualize key metrics via a web interface. Concentrated on API development and efficient database schema design for performance.</p>
                 </motion.div>
             </motion.div>
         </section>

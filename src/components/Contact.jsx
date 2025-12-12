@@ -8,13 +8,12 @@ const BG_SECONDARY = "bg-gray-800";
 const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
 
-// Details extracted from Alina Khan's resume
-const CONTACT_EMAIL = "alinalohd786@gmail.com";
-const CONTACT_PHONE = "+92 302 6458876 (WhatsApp Preferred)";
-const CONTACT_LOCATION = "Lahore, Punjab | Remote Worldwide";
-// NOTE: Please replace these placeholder URLs with Alina's actual links.
-const LINKEDIN_URL = "https://www.linkedin.com/in/alina-khan-profile-placeholder";
-const GITHUB_URL = "https://github.com/alina-khan-placeholder";
+// Details UPDATED for Mohsin Ali (AI, Python, Data)
+const CONTACT_EMAIL = "mohsin.ali.tech@example.com"; // Placeholder - Replace with actual email
+const CONTACT_PHONE = "+92 319 6079617 (WhatsApp Preferred)"; // Placeholder - Replace with actual number
+const CONTACT_LOCATION = "Lahore, Pakistan | Remote Worldwide";
+const LINKEDIN_URL = "https://www.linkedin.com/in/mohsin-ali-3637b3290"; // Using the provided URL
+const GITHUB_URL = "https://github.com/mohsin-ali-placeholder"; // Placeholder - Replace with actual GitHub
 
 export default function ContactSection() {
     const [formData, setFormData] = useState({
@@ -62,13 +61,12 @@ export default function ContactSection() {
         });
     };
 
-    // Updated input classes for a cleaner look
     const inputClasses = `w-full p-3 rounded-lg ${BG_DARKER} border border-gray-700 text-gray-100 placeholder-gray-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner`;
 
     return (
         <section id="contact" className={`py-20 px-4 sm:px-8 ${BG_SECONDARY} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title - UPDATED CONTENT */}
+            {/* Main Title - UPDATED CONTENT for Mohsin Ali */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -76,7 +74,7 @@ export default function ContactSection() {
                 className={`text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                Ready for Quality & Design Excellence?
+                Ready to Build Intelligent Systems?
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
@@ -85,7 +83,7 @@ export default function ContactSection() {
                 className={`text-xl text-center mb-16 ${TEXT_MUTED}`}
                 viewport={{ once: true }}
             >
-                Let's discuss your project needs in Software Quality Assurance, Front-End Development, or Graphic Design.
+                Let's discuss your project needs in Agentic AI, Advanced Python Development, or Automation & Data Engineering.
             </motion.p>
 
             {/* Contact Grid: Form (Left) and Details (Right) */}
@@ -93,7 +91,7 @@ export default function ContactSection() {
                 
                 {/* === Direct Contact Details (Right Column) === */}
                 <motion.div 
-                    className="lg:col-span-1 space-y-8 p-8 rounded-xl bg-gray-900 border border-gray-700 h-full shadow-2xl" // Enhanced box shadow/padding
+                    className="lg:col-span-1 space-y-8 p-8 rounded-xl bg-gray-900 border border-gray-700 h-full shadow-2xl"
                     initial={{ opacity: 0, x: -50 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: 0.4 }}
@@ -129,7 +127,7 @@ export default function ContactSection() {
                         </div>
                     </div>
                     
-                    {/* Expected Response Time */}
+                    {/* Expected Response Time (Kept consistent) */}
                     <div className="flex items-start space-x-4">
                         <Clock className={`w-6 h-6 ${ACCENT_CYAN} flex-shrink-0 mt-1`} />
                         <div>
@@ -162,7 +160,7 @@ export default function ContactSection() {
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true, amount: 0.2 }}
                 >
-                    <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-8 rounded-xl bg-gray-900/50 border border-gray-700/50"> {/* Added padding and background for form container */}
+                    <form onSubmit={handleSubmit} className="space-y-6 p-6 md:p-8 rounded-xl bg-gray-900/50 border border-gray-700/50">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Full Name */}
                             <input
@@ -196,7 +194,7 @@ export default function ContactSection() {
                                 placeholder="Company/Organization (Optional)"
                                 className={inputClasses}
                             />
-                            {/* Subject/Service - UPDATED OPTIONS */}
+                            {/* Subject/Service - UPDATED OPTIONS for Mohsin Ali */}
                             <select
                                 name="subject"
                                 value={formData.subject}
@@ -205,10 +203,10 @@ export default function ContactSection() {
                                 className={inputClasses}
                             >
                                 <option value="" disabled>Select Service of Interest*</option>
-                                <option value="SQA/Manual Testing">Software Quality Assurance / Manual Testing</option>
-                                <option value="Frontend Development">Front-End Development (HTML, CSS, JS)</option>
-                                <option value="Graphic Design/UI">Graphic Design / UI/UX Assets</option>
-                                <option value="Agile Consultation">Agile Workflow & Process Consultation</option>
+                                <option value="Agentic AI & LLM Systems">Agentic AI & LLM Systems</option>
+                                <option value="Advanced Python Development">Advanced Python Development (OOP)</option>
+                                <option value="Data Modeling & SQL Engineering">Data Modeling & SQL Engineering</option>
+                                <option value="Automation & Scripting">Automation & Scripting (CLIs)</option>
                                 <option value="General Inquiry">General Inquiry / Collaboration</option>
                             </select>
                         </div>

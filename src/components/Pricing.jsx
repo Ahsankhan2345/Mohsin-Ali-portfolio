@@ -1,63 +1,66 @@
 import React from 'react';
 import { motion } from "framer-motion";
-import { CheckCircle, Zap } from 'lucide-react';
+// Updated icons to match Mohsin Ali's profile
+import { CheckCircle, Zap, Brain, Code, Database } from 'lucide-react'; 
 
 // Theme Constants (Keep consistent with previous files)
 const ACCENT_CYAN = "text-cyan-400";
 const BG_SECONDARY = "bg-gray-800"; 
 const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
-const FEATURE_COLOR = "text-teal-400";
+// FEATURE_COLOR is kept teal/cyan to match the theme accent
+const FEATURE_COLOR = "text-teal-400"; 
 
-// Data structure for Service Offerings (UPDATED for Alina Khan: SQA, Frontend, Design)
+// Data structure for Service Offerings (UPDATED for Mohsin Ali: AI, Python, Data, Automation)
 const serviceTiers = [
     { 
-        name: "Quality Assurance Audit", 
-        desc: "Deep-dive manual testing and SQA strategy formulation to ensure core product stability and function.",
-        priceRange: "★☆☆ Short-Term", 
-        startPrice: "Project-Based (Audit)",
+        name: "Python Engineering & Data", 
+        desc: "Building high-performance Python backends, integrating with relational databases, and ensuring code quality via OOP principles.",
+        priceRange: "★★☆ Long-Term/Retainer", 
+        startPrice: "Custom Quote (Dev)",
         features: [
-            "Comprehensive Manual Testing",
-            "Detailed Bug Reporting (JIRA/Postman)",
-            "SDLC/STLC Compliance Check",
-            "Full Test Case Documentation",
-            "Cross-Browser Compatibility Review",
-            "1 Week Post-Audit Consultation",
+            "Advanced OOP Python Development",
+            "SQL Database Design & Optimization",
+            "Data Modeling (Schema Design)",
+            "API Development (Flask/FastAPI)",
+            "Code Refactoring & Unit Testing",
+            "Version Control (Git) Integration",
+            "Cloud Deployment Readiness",
         ],
-        cta: "Request Quality Audit",
+        cta: "Start a Python Project",
         highlight: false,
     },
     { 
-        name: "Full Product Quality & Build", 
-        desc: "End-to-end service combining robust SQA with the development of high-quality, responsive front-end interfaces.",
+        name: "Agentic AI & LLM Systems", 
+        desc: "Design and deploy autonomous AI agents and complex LLM applications following HNTKI principles for business intelligence.",
         priceRange: "★★★ Project Engagement", 
-        startPrice: "Custom Quote (E2E)",
+        startPrice: "Custom Quote (AI)",
         features: [
-            "All QA Audit Features",
-            "Responsive Front-End Development (HTML/CSS/JS)",
-            "UI Implementation (Bootstrap/Design Specs)",
-            "Version Control Integration (Git/GitHub)",
-            "Agile Sprint Participation",
-            "Post-Launch Defect Support (30 Days)",
-            "Focus on Code & Test Efficiency",
+            "Agent Architecture Design",
+            "LLM Integration (OpenAI/Custom)",
+            "HNTKI Implementation Strategy",
+            "Data Security & Privacy Review",
+            "Scalable Deployment Strategy",
+            "30-Day Performance Monitoring",
+            "Custom Tool/Function Development",
         ],
-        cta: "Discuss Full Project Scope",
+        cta: "Discuss AI Project Scope",
         highlight: true,
     },
     { 
-        name: "Design & Asset Creation", 
-        desc: "Creation of engaging digital visuals, content assets, and high-fidelity prototypes using Adobe Suite and Figma.",
-        priceRange: "★★☆ Asset / Time-Based", 
-        startPrice: "Asset/Hour Estimate",
+        name: "Automation & Scripting", 
+        desc: "Short-term engagement for creating tailored Python scripts and CLIs to automate repetitive tasks and optimize workflows.",
+        priceRange: "★☆☆ Short-Term", 
+        startPrice: "Fixed Rate (Script)",
         features: [
-            "UI/UX Design Mockups (Figma)",
-            "Custom Graphic & Branding Assets",
-            "Logo/Illustration Design (Adobe Illustrator)",
-            "Content Quality Review",
-            "Delivery of Source Files",
-            "Iterative Feedback & Refinement",
+            "Workflow Analysis & Optimization",
+            "Custom Python Scripting (Fast Delivery)",
+            "Command-Line Interface (CLI) Development",
+            "Data Extraction/Parsing Automation",
+            "Basic Data Visualization",
+            "Detailed Automation Documentation",
         ],
-        cta: "Inquire About Design Needs",
+        cta: "Request Automation Script",
         highlight: false,
     },
 ];
@@ -65,7 +68,6 @@ const serviceTiers = [
 const FeatureItem = ({ text }) => (
     <li className="flex items-start space-x-3 text-gray-200">
         <CheckCircle className={`w-5 h-5 flex-shrink-0 ${FEATURE_COLOR}`} /> 
-        {/* Responsive text size for feature items */}
         <span className="text-base sm:text-sm">{text}</span>
     </li>
 );
@@ -89,35 +91,30 @@ export default function PricingSection() {
     };
 
     return (
-        // Responsive section padding (py-12 for mobile/tablet, py-16 for desktop)
         <section id="services" className={`py-12 lg:py-16 px-4 md:px-8 ${BG_DARKER} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title - UPDATED */}
+            {/* Main Title - UPDATED for Mohsin Ali */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                // Responsive title size (text-4xl for mobile, sm:text-5xl for tablet/desktop)
                 className={`text-4xl sm:text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                Software Service Offerings
+                AI, Python, and Automation Services
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                // Responsive text size (text-lg for mobile, sm:text-xl for tablet/desktop)
                 className={`text-lg sm:text-xl text-center mb-8 md:mb-10 ${TEXT_MUTED} max-w-3xl mx-auto`}
                 viewport={{ once: true }}
             >
-                Flexible engagement models tailored for **Software Quality Assurance**, **Front-End Development**, and **Digital Design**.
+                Flexible engagement models tailored for **Agentic AI development**, **Advanced Python Engineering**, and **Workflow Automation**.
             </motion.p>
 
             {/* Service Tiers Grid (Using serviceTiers) */}
             <motion.div
-                // Core responsiveness: grid-cols-1 (mobile) to md:grid-cols-3 (tablet/desktop)
-                // Responsive gap size (gap-6 for mobile, md:gap-8 for tablet/desktop)
                 className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8"
                 initial="hidden"
                 whileInView="visible"
@@ -127,30 +124,26 @@ export default function PricingSection() {
                 {serviceTiers.map((tier, index) => (
                     <motion.div 
                         key={index} 
-                        // Responsive card padding (p-6 for mobile, lg:p-8 for desktop)
                         className={`p-6 lg:p-8 rounded-2xl shadow-2xl flex flex-col h-full 
-                                     ${tier.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : `${BG_SECONDARY} border border-gray-700`}
-                                     transition duration-300 ease-in-out hover:scale-[1.03] hover:shadow-cyan-900/80`}
+                                    ${tier.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : `${BG_SECONDARY} border border-gray-700`}
+                                    transition duration-300 ease-in-out hover:scale-[1.03] hover:shadow-cyan-900/80`}
                         variants={itemVariants}
                     >
                         {/* Title and Description */}
                         <div className="text-center mb-6">
-                            {/* Responsive title size (text-2xl for mobile, lg:text-3xl for desktop) */}
                             <h3 className={`text-2xl lg:text-3xl font-extrabold ${tier.highlight ? ACCENT_CYAN : 'text-white'} flex items-center justify-center space-x-2`}>
-                                {tier.highlight && <Zap className="w-6 h-6 animate-pulse" />}
+                                {tier.highlight && <Brain className="w-6 h-6 animate-pulse" />} {/* Using Brain for AI highlight */}
                                 <span>{tier.name}</span>
                             </h3>
                             <p className={`mt-2 ${TEXT_MUTED} text-sm`}>{tier.desc}</p>
                         </div>
                         
-                        {/* Project Type / Value Indicator - UPDATED */}
+                        {/* Project Type / Value Indicator */}
                         <div className="text-center my-6">
-                            <p className={`text-lg font-bold ${ACCENT_CYAN}`}>Project Type</p>
-                            {/* Responsive price range size */}
+                            <p className={`text-lg font-bold ${ACCENT_CYAN}`}>Engagement Model</p>
                             <p className={`text-3xl sm:text-4xl font-extrabold text-white mt-1`}>
                                 {tier.priceRange}
                             </p>
-                            {/* Responsive start price size - Now used for Scope Indicator */}
                             <p className={`text-2xl sm:text-3xl font-extrabold ${ACCENT_CYAN} mt-3`}>
                                 {tier.startPrice}
                             </p>
@@ -170,8 +163,8 @@ export default function PricingSection() {
                         <a 
                             href="#contact" 
                             className={`block w-full text-center py-3.5 rounded-xl font-bold text-gray-900 
-                                         ${tier.highlight ? 'bg-cyan-400 hover:bg-cyan-300' : 'bg-gray-200 hover:bg-white'} 
-                                         transition duration-200 shadow-lg`}
+                                     ${tier.highlight ? 'bg-cyan-400 hover:bg-cyan-300' : 'bg-gray-200 hover:bg-white'} 
+                                     transition duration-200 shadow-lg`}
                         >
                             {tier.cta}
                         </a>

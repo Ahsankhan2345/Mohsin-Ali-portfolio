@@ -9,29 +9,29 @@ const BG_DARKER = "bg-gray-900";
 const TEXT_MUTED = "text-gray-400";
 const STAR_COLOR = "text-yellow-400"; // Ratings ke liye yellow color
 
-// Data structure for Testimonials (UPDATED for Alina Khan: SQA, Front-End, Design)
+// Data structure for Testimonials (UPDATED for Mohsin Ali: AI, Python, Automation, Data)
 const testimonials = [
     { 
-        quote: "The comprehensive SQA audit Alina performed was critical. Her detailed bug reporting in JIRA and focus on complex edge cases significantly raised our product's reliability before launch.",
-        name: "Jawad Siddiqui",
-        title: "Product Manager",
-        company: "FinTrack Systems (Lahore)",
+        quote: "Mohsin's expertise in Agentic AI and the HNTKI framework was key. He built an autonomous Python system that streamlined our complex data processing workflow, showcasing mastery in complex automation.",
+        name: "Dr. Ayesha Zahid",
+        title: "Director of R&D",
+        company: "Future AI Labs (Islamabad)",
         rating: 5,
         highlight: true, // Featured testimonial
     },
     { 
-        quote: "Alina delivered a highly responsive and visually stunning website using modern front-end practices (HTML/CSS/JS). The code quality was excellent, making our back-end integration seamless.",
-        name: "Mariam Hassan",
-        title: "Lead Developer",
-        company: "Digital Wave Agency (Karachi)",
+        quote: "The Python codebase Mohsin delivered was a model of efficiency. His grasp of Object-Oriented Programming (OOP) ensured the scalability and maintainability of our core backend services.",
+        name: "Faisal Durrani",
+        title: "Senior Software Architect",
+        company: "Nexus Solutions (Lahore)",
         rating: 5,
         highlight: false,
     },
     { 
-        quote: "We relied on Alina for our mobile app's high-fidelity UI mockups in Figma and branding assets. Her design work was professional, fast, and perfectly translated to development requirements.",
-        name: "Farhan Iqbal",
-        title: "Creative Director",
-        company: "Studio Ignite (Islamabad)",
+        quote: "We utilized Mohsin for advanced data modeling. His ability to design efficient SQL schemas and automate ETL pipelines significantly improved the performance and integrity of our analytics platform.",
+        name: "Sara Qureshi",
+        title: "Lead Data Scientist",
+        company: "DataSync Global (Karachi)",
         rating: 4,
         highlight: false,
     },
@@ -79,7 +79,7 @@ export default function TestimonialSection() {
     return (
         <section id="testimonials" className={`py-20 px-4 sm:px-8 ${BG_DARKER} text-gray-100 max-w-7xl mx-auto`}>
             
-            {/* Main Title - UPDATED CONTENT */}
+            {/* Main Title - UPDATED CONTENT for Mohsin Ali */}
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -87,7 +87,7 @@ export default function TestimonialSection() {
                 className={`text-5xl font-extrabold mb-3 text-center ${ACCENT_CYAN}`}
                 viewport={{ once: true }}
             >
-                Client & Collaboration Feedback
+                Collaboration & Peer Feedback
             </motion.h2>
             <motion.p
                 initial={{ opacity: 0 }}
@@ -96,7 +96,7 @@ export default function TestimonialSection() {
                 className={`text-xl text-center mb-16 ${TEXT_MUTED}`}
                 viewport={{ once: true }}
             >
-                Demonstrating the value of quality assurance, robust development, and aesthetic design.
+                Highlighting successful delivery in advanced Python, AI, and automated data projects.
             </motion.p>
 
             {/* Testimonials Carousel Container */}
@@ -106,7 +106,7 @@ export default function TestimonialSection() {
                 <motion.div
                     className="flex w-full"
                     animate={{ x: `-${currentIndex * 100}%` }}
-                    transition={{ type: "tween", duration: 1.0, ease: "easeInOut" }} // Slightly faster transition
+                    transition={{ type: "tween", duration: 1.0, ease: "easeInOut" }}
                 >
                     {testimonials.map((testimonial, index) => (
                         <div 
@@ -116,7 +116,7 @@ export default function TestimonialSection() {
                             <div 
                                 className={`p-8 md:p-12 flex flex-col items-center text-center 
                                             ${testimonial.highlight ? 'bg-cyan-900/40 border-4 border-cyan-600' : BG_SECONDARY}
-                                            border border-gray-700 h-full transition duration-500`} // Added transition for card background
+                                            border border-gray-700 h-full transition duration-500`}
                             >
                                 {/* Quote Icon and Rating */}
                                 <div className="flex justify-center items-center mb-6">

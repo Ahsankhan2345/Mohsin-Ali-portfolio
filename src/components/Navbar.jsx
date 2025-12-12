@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { motion } from "framer-motion";
-// Note: React Router's Link component has been maintained here.
-// Since this is typically a single-page portfolio, standard <a> tags with hash links (#section) are generally used, 
-// but we'll include the Link import just in case, while using <a> for hash links.
-// If you are using React Router for navigation between different pages, you might replace <a> with Link.
-// import { Link } from "react-router-dom"; // Assuming you have 'react-router-dom' installed
 
 // Theme Constants
 const ACCENT_CYAN = "text-cyan-400";
@@ -112,10 +107,10 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-20">
                     
-                    {/* Logo / Brand Name - UPDATED for Alina Khan */}
+                    {/* Logo / Brand Name - UPDATED for Mohsin Ali */}
                     <div className="flex-shrink-0">
                         <a href="#home" className="text-3xl font-extrabold tracking-tight">
-                            Alina <span className={ACCENT_CYAN.replace('text-', 'text-')}>Khan</span>
+                            Mohsin <span className={ACCENT_CYAN.replace('text-', 'text-')}>Ali</span>
                         </a>
                     </div>
 
@@ -126,17 +121,17 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* CTA Button (Resume Download/Contact) - UPDATED text and href */}
+                    {/* CTA Button (Resume Download/Contact) - UPDATED href and text focus */}
                     <div className="hidden lg:block">
                         <motion.a
-                            // CV Public Path set here
-                            href="alina_khan_resume.pdf" 
+                            // CV Public Path set here for Mohsin Ali
+                            href="mohsin_ali_cv.pdf" 
                             target="_blank"
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`flex items-center space-x-2 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                         bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
+                                            bg-cyan-600 text-gray-900 shadow-lg hover:bg-cyan-500 hover:shadow-cyan-400/50`}
                         >
                             <Download className="w-5 h-5" />
                             <span>Download Resume</span>
@@ -172,15 +167,15 @@ export default function Navbar() {
                     {navLinks.map((link) => (
                         <NavItem key={link.name} link={{...link, className: "block"}} />
                     ))}
-                    {/* Mobile CTA - UPDATED text and href */}
+                    {/* Mobile CTA - UPDATED href */}
                     <a
-                        // CV Public Path set here
-                        href="alina_cv.pdf"
+                        // CV Public Path set here for Mohsin Ali
+                        href="mohsin_ali_cv.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setIsMenuOpen(false)}
                         className={`block text-center mt-4 px-5 py-2 rounded-full font-semibold text-lg transition duration-300 
-                                     bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
+                                            bg-cyan-600 text-gray-900 hover:bg-cyan-500`}
                     >
                         Download Resume
                     </a>
